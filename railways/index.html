@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railways</title>
+    <link rel="icon" href="railways/favicon.ico" type="image/x-icon" sizes="16x16">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://use.typekit.net/vvf2iaa.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!--Kezdő menű-->
+    <div class="flex-container" id="menu">
+        <div class="row align-items-center center">
+            <h1 id="rw">RAILWAYS</h1>
+            <input type="text" id="nev" placeholder="Add meg a neved!" required autofocus>
+        </div>
+
+        <br>
+        <div id="nehezseg-div" class="text-center">
+            <p id="nehezseg-p">Válassz nehézségi szintet:</p>
+            <select id="nehezseg" required>
+                <option value="0" selected disabled></option>
+                <option value="1">Könnyű (5x5)</option>
+                <option value="2">Nehéz (7x7)</option>
+            </select>
+        
+            <div class="button-container">
+                <button type="button" id="leiras">Leírás</button>
+                <button type="button" id="toplista">Toplista</button>
+            </div>
+            <div class="button-container">
+                <button type="submit" class="submit" id="submit">Játék indítása</button>
+            </div>
+        </div>
+
+        
+
+        <!--Felugró-Súgó-->
+        <div id="popup" class="popup">
+            <div class="popup-content">
+                <span id="closePopupButton" class="close">&times;</span>
+                <h2>Leírás</h2>
+                <p><legend>A játék leírása</legend> <br>
+                    <strong>Rövid áttekintés:</strong>
+                    A játék különböző méretű négyzetrácsos hálón játszódhat, ahol a célunk az, hogy egy összefüggő körvasútvonalat alkossunk úgy, hogy minden olyan helyre eljusson a vonat, ahova lehetséges.
+                    <br>
+                    A térképen több különböző típusú mező található, melyek a játék kezdetén látszódnak a térképen:
+                    <br><br>
+                    <img src="pics/tiles/empty.png" alt="Üres">	<img src="pics/tiles/bridge.png" alt="Híd">	<img src="pics/tiles/mountain.png" alt="hegy">	<img src="pics/tiles/oasis.png" alt="Oázis">
+                    <br>Üres mező	Híd mező	Hegy mező	Oázis mező<br><br>
+                    <strong>Üres mező: </strong>Ebben a cellában a vasútvonal a belépési irányon kívül maradék három irányba tud haladni.	<br><strong>Híd mező: </strong>Ezen a mezőn a vasútvonalat csak a híd által megadott egyenes írányban lehet megépíteni.	<br><strong>Hegy mező: </strong>Ezeken a mezőkön a sziklák a cellának két szomszédos kijáratát lezárják, így csak 90°-ban elfordulva lehet továbbhaladni.	<br><strong>Oázis mező: </strong>Erre a cellára nem lehet vasutat építeni.
+                    <br><br>Mivel szeretnénk a vasúthálózat alapanyagán spórolni, így a vasúthálózat sehol nem keresztezheti önmagát, sehol nem ágazhat el, és nem haladhat át többször egy cellán!</p>
+                    <p><strong>Irányítás: </strong><br>Bal klikk - Elem lerakása / forgatás
+                        <br>Jobb klikk - Elem törlése / visszaállítása</p>
+            </div>
+        </div>
+
+        <!--Felugró-Toplista-->
+
+        <div id="lista" class="popup">
+            <div class="popup-content">
+                <span id="closePopupButton2" class="close">&times;</span>
+                <h2>Toplista</h2>
+                <ol id="toplista-div">
+
+                </ol>
+            </div>
+        </div>
+    </div>
+
+<!--Játék-->
+    <div class="flex-container" id="jatek">
+        <div id="ido">
+            <p id="nehezseg-p">Eltelt idő: <span id="ido-kijelzo">00:00</span></p>
+        </div>
+        <div id="jatekos-nev">
+            <p id="jatekos-p">Játékos: <span id="nev-span"></span></p>
+        </div>
+
+        <div id="canvas">
+            <canvas id="rajzalap" height="90vh" width="90vh"></canvas>
+        </div>
+
+        <div id="ellenorzes-mentes">
+            <button type="submit" id="ellenorzesButton" class="submit">Ellenőrzés</button>
+        </div>
+    </div>
+    
+    <!--Játék vége POPUP-->
+    <div id="nyertes" class="popup">
+        <div class="popup-content">
+            <h1 class="center" id="grat">Gratulálok!</h1>
+            <p class="center"><strong>Sikerült megfejtened a feladványt!</strong></p>
+            <p id="eredmeny">Idő: <span id="finalIdo"></span></p>
+            <ol id="toplista-win"></ol>
+            <button type="reset" id="restart">Új játék</button>
+        </div>
+    </div>
+    <script src="script.js" ></script>
+</body>
+</html>
